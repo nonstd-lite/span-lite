@@ -128,7 +128,7 @@ To construct a span from a container with compilers that cannot constrain such a
 
 ### `byte_span()`
 
-*span lite* can provide `byte_span()` creator functions to represent an object as a span of bytes. This requires the C++17 type `std::byte` to be available. See the table below and section [configuration](#configuration).
+*span lite* can provide `byte_span()` creator functions to represent an object as a span of bytes. These functions require C++11 or later and either the C++17 type `std::byte` or `nonstd::byte` from [byte-lite](https://github.com/nonstd-lite/byte-lite), included before span-lite. Here, `byte` denotes the available byte type, preferring `std::byte`. See the table below and section [configuration](#configuration).
 
 | Kind               | std  | Function or method |
 |--------------------|------|--------------------|
@@ -194,8 +194,8 @@ To construct a span from a container with compilers that cannot constrain such a
 | &nbsp; | < C++11   | template&lt;class T, Allocator><br>span&lt;const T><br>**make_span**(std::vector&lt;T, Allocator> const & cont) |
 | &nbsp; | &nbsp;    | &nbsp; |                                       
 | **Free functions** |&nbsp;| macro **`span_FEATURE_BYTE_SPAN`** |
-| &nbsp; | >= C++11  | template&lt;class T><br>span&lt;T, sizeof(T)><br>**byte_span**(T & t) |
-| &nbsp; | >= C++11  | template&lt;class T><br>span&lt;const T, sizeof(T)><br>**byte_span**(T const & t) |
+| &nbsp; | >= C++11  | template&lt;class T><br>span&lt;byte, sizeof(T)><br>**byte_span**(T & t) |
+| &nbsp; | >= C++11  | template&lt;class T><br>span&lt;const byte, sizeof(T)><br>**byte_span**(T const & t) |
 
 ## Configuration
 
